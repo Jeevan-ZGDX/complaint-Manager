@@ -1,0 +1,20 @@
+# Render manifest to deploy frontend (static site) and backend (Docker web service)
+# Update `branch` values to match your Git branch (e.g., main/master)
+
+services:
+  - type: web
+    name: de-fir-backend
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    branch: main
+    region: oregon
+    plan: free
+
+static_sites:
+  - type: static
+    name: de-fir-frontend
+    branch: main
+    buildCommand: "npm install && npm run build"
+    publishPath: dist
+    root: .
+    plan: free
